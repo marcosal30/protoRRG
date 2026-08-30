@@ -1,0 +1,14 @@
+# Test config: IU X-Ray
+# Everything else is already the argparse default in main_test.py; only the
+# real overrides for this dataset are listed below.
+
+image_dir: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/ReportGenerationData/iu_xray/images"
+ann_path: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/protoRRG/iu_annotation_promptmrg.json"
+faiss_index_dir: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/protoRRG/XraySiglip/faiss_index_biomedcxrclip"
+dataset_name: "iu_xray"
+
+gen_max_len: 90
+gen_min_len: 40
+
+load_pretrained: "checkpoints/phase2/model_best_converted.pth"
+save_dir: "results/test_iuxray"

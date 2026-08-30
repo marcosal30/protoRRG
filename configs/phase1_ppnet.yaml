@@ -1,0 +1,30 @@
+# Phase 1: ProtoPNet-only classification (no decoder). Produces the checkpoint
+# used to initialize the visual_encoder in Phase 2 (--ppnet_checkpoint).
+
+# Paths (set PROTORRG_DATA_ROOT / PROTORRG_PHASE0_CHECKPOINT before running)
+image_dir: "${PROTORRG_DATA_ROOT}/mimic-cxr-jpg/files_shorter_side512"
+ann_path: "${PROTORRG_DATA_ROOT}/mimic_annotation_biomedclipcxr.json"
+
+# Backbone init from a Phase-0 (or equivalent) decoder-warmup checkpoint, not ImageNet.
+ppnet_init_checkpoint: "${PROTORRG_PHASE0_CHECKPOINT}"
+
+num_prototypes_per_class: 10
+prototype_dim: 256
+
+alpha_beta: 0.9999
+alpha_boost_present: 2.0
+alpha_down_uncertain: 1.0
+gamma_min: 0.0
+gamma_max: 2.0
+gamma_present: 0.5
+coef_asl: 1.0
+coef_clst: 0.1
+
+epochs: 5
+num_warm_epochs: 5   # backbone frozen for the entire run
+batch_size: 64
+lr_features: 5.0e-5
+lr_add_on: 1.0e-4
+lr_prototypes: 1.0e-4
+lr_last_layer: 1.0e-4
+save_dir: "results/phase1_ppnet"

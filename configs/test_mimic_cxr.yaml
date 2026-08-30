@@ -1,0 +1,14 @@
+# Test config: MIMIC-CXR
+# Everything else is already the argparse default in main_test.py; only the
+# real overrides for this dataset are listed below.
+
+image_dir: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/ReportGenerationData/mimic-cxr-jpg/files_shorter_side512"
+ann_path: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/protoRRG/XraySiglip/mimic_annotation_biomedclipcxr.json"
+faiss_index_dir: "/mimer/NOBACKUP/groups/naiss2023-6-336/msalme/protoRRG/XraySiglip/faiss_index_biomedcxrclip"
+dataset_name: "mimic_cxr"
+
+gen_max_len: 150
+gen_min_len: 100
+
+load_pretrained: "checkpoints/phase2/model_best.pth"
+save_dir: "results/test_protoRRG"

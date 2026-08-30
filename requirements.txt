@@ -1,0 +1,19 @@
+# =========================================================
+# ProtoRRG - dependencies
+# Python 3.11 | PyTorch 2.1.2 | CUDA 12.1
+#   pip install -r requirements.txt
+#
+# =========================================================
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# --- Core ---
+torch==2.1.2
+torchvision==0.16.0
+transformers==4.39.3
+numpy
+PyYAML
+Pillow
+
+# --- Evaluation ---
+pycocoevalcap==1.2

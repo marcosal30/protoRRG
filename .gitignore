@@ -1,0 +1,18 @@
+# MIMIC-CXR is credentialed-access data -- never publish this file
+annotations/mimic_annotation_biomedclipcxr.json
+
+# Model checkpoints -- released via Hugging Face Hub, not git
+checkpoints/
+
+# Retrieval text embeddings -- released via Hugging Face Hub, not git
+faiss_index_biomedcxrclip/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Training outputs
+results/

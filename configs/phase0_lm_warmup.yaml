@@ -1,0 +1,17 @@
+# Phase 0: end-to-end decoder warmup, no classification.
+# Reuses ProtoPNetEncoder as-is (feature_map -> decoder bypasses the
+# prototype branch entirely), with prototypes left untrained via cls_weight=0.
+
+# Paths (set PROTORRG_DATA_ROOT before running; adjust subpaths if your layout differs)
+image_dir: "${PROTORRG_DATA_ROOT}/mimic-cxr-jpg/files_shorter_side512"
+ann_path: "${PROTORRG_DATA_ROOT}/mimic_annotation_biomedclipcxr.json"
+faiss_index_dir: "${PROTORRG_DATA_ROOT}/faiss_index_biomedcxrclip"
+bert_config_path: "configs/bert_config.json"
+
+# Phase 0 overrides
+ppnet_checkpoint: null
+cls_weight: 0.0
+use_txt_crossattn: false
+use_ddp: false          # no diagnosis-driven prompts from untrained predictions
+epochs: 1
+save_dir: "results/phase0_lm_warmup"

@@ -1,0 +1,14 @@
+# Phase 2: joint training - ProtoPNet visual encoder + BERT decoder + decoder-side RAG.
+# cls_weight=4.0, use_txt_crossattn=true, use_ddp=true, epochs=10
+# are all already the argparse defaults; only real overrides are listed below.
+
+# Paths (set PROTORRG_DATA_ROOT before running; adjust subpaths if your layout differs)
+image_dir: "${PROTORRG_DATA_ROOT}/mimic-cxr-jpg/files_shorter_side512"
+ann_path: "${PROTORRG_DATA_ROOT}/mimic_annotation_biomedclipcxr.json"
+faiss_index_dir: "${PROTORRG_DATA_ROOT}/faiss_index_biomedcxrclip"
+bert_config_path: "configs/bert_config.json"
+
+# visual_encoder init from a Phase-1 (ProtoPNet-only) checkpoint; point this at your own.
+ppnet_checkpoint: "checkpoints/phase1/epoch_5.pth"
+
+save_dir: "results/phase2_joint_rag"
