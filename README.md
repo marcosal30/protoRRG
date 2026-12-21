@@ -131,10 +131,12 @@ This repository builds upon the implementation and code structure of [PromptMRG]
 If you find this work useful, please cite:
 
 ```bibtex
-@inproceedings{salme2026protorrg,
-    title     = {I Wrote This Because of That: Interpretable Radiology Report Generation via Visual Prototypes},
-    author    = {Salm{\`e}, Marco and Siciliano, Federico and Silvestri, Fabrizio and Soda, Paolo and Sicilia, Rosa and Guarrasi, Valerio},
-    booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
-    year      = {2026}
+@inproceedings{salme2026wrote,
+  title={I Wrote This Because of That: Interpretable Radiology Report Generation via Visual Prototypes},
+  author={Salm{\`e}, Marco and Siciliano, Federico and Silvestri, Fabrizio and Soda, Paolo and Sicilia, Rosa and Guarrasi, Valerio},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
+  pages={36511--36527},
+  year={2026}
 }
 ```
+
